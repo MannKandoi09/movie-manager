@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Manager App 🎬</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>🎬 Movie Manager</h1>
+      <input type="text" id="searchInput" placeholder="Search movies..." />
+    </div>
+
+    <div class="header-right">
+      <select id="sortFilter">
+        <option value="none">Sort By</option>
+        <option value="rating">Rating</option>
+        <option value="year">Year</option>
+      </select>
+
+      <button id="themeToggle">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Add Movie Form -->
+    <section class="form-section">
+      <h2>Add / Edit Movie</h2>
+      <form id="movieForm">
+        <div class="form-group">
+          <label for="name">Movie Name</label>
+          <input type="text" id="name" placeholder="Enter movie name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="year">Year</label>
+          <input type="number" id="year" placeholder="e.g. 2023" required />
+        </div>
+
+        <div class="form-group">
+          <label for="genre">Genre</label>
+          <input type="text" id="genre" placeholder="e.g. Action, Sci-Fi" required />
+        </div>
+
+        <div class="form-group">
+          <label for="rating">Rating (1–10)</label>
+          <input type="number" id="rating" min="1" max="10" placeholder="e.g. 8.5" required />
+        </div>
+
+        <div class="form-group">
+          <label for="poster">Poster</label>
+          <input type="file" id="poster" accept="image/*" />
+        </div>
+
+        <button type="submit" id="addBtn">Add Movie</button>
+        <button type="button" id="updateBtn" class="hidden">Update Movie</button>
+      </form>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+      <h2>Filter by Genre</h2>
+      <select id="genreFilter">
+        <option value="all">All</option>
+      </select>
+    </section>
+
+    <!-- Movie List -->
+    <section class="list-section">
+      <h2>Movie List</h2>
+      <div id="movieList" class="movie-list"></div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
